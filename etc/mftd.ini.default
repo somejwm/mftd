@@ -1,0 +1,42 @@
+; MFTD for Windows 11. The supplied profile opens only the local status page.
+; See docs/CONFIGURATION.md before enabling any field service.
+[Services]
+Monitor = 1
+HTTP = 1
+Tunnel = 0
+FDNS = 0
+DHCP = 0
+
+[Logging]
+LogLevel = None
+
+[HTTP]
+Server = 127.0.0.1:6789
+
+; Always use a single IPv4 address already assigned by Windows.
+[Adapter]
+mode = observe
+ip = 127.0.0.1
+bindonly = 1
+
+; Optional peer on the selected link, checked in the Windows neighbor cache.
+[Monitor]
+; ip = 192.168.200.2
+
+; Example ports for a local test receiver.
+[Tunnel]
+host = 127.0.0.1
+lport = 18080
+rport = 18081
+
+[FDNS]
+ip = 127.0.0.1
+port = 1053
+
+; Isolated device networks only. The pool must match the selected adapter.
+[RANGE_SET]
+DHCPRange = 192.168.200.2-192.168.200.20
+SubNetMask = 255.255.255.0
+AddressTime = 300
+; DomainServer = 192.168.200.1
+; Router = 192.168.200.1

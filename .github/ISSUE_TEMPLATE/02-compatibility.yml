@@ -1,0 +1,27 @@
+name: Compatibility note
+description: Describe a successful test, a migration gap or a historic setting.
+title: "[Compatibility] "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Use synthetic readings and omit private details.
+  - type: input
+    id: version
+    attributes:
+      label: MFTD version and Windows build
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: What did the earlier version do for you?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What happened with the current version?
+      description: Include one way to tell whether the behavior matches.
+    validations:
+      required: true

@@ -1,84 +1,57 @@
-mftd
-====
+# MFTD
 
-Monitor adapter, Fake DNS, Tunnel, and DHCP combined into one Windows Service
+[**Windows 11 preview**](https://github.com/somejwm/mftd/releases/tag/v0.5.0-rc.1) · [Original code](https://github.com/somejwm/mftd/tree/v0.4) · [Field notes](docs/project/DEVLOG.md) · [Releases](https://github.com/somejwm/mftd/releases) · [Feedback](https://github.com/somejwm/mftd/issues/new/choose)
 
+I wrote MFTD in 2014 while working in cable engineering in Indianapolis. Our crews used tablets connected to signal leakage meters. When a meter detected a leak, we wanted the reading to reach the crew while they were still in the field.
 
-This program was written to provide a quick tunnel that sends all traffic to a certain port to another host. It includes a fake dns service so that if hostnames are used then all requests to that hostname will be received by this program and tunneled properly. Also included is a feature complete DHCP server forked from the OpenDHCP code base. Any service can be disabled or enabled in the configuration or even removed completely by editing the Makefile and rebuilding.
+MFTD ran on the tablet. It listened on a TCP port and carried the reading to a receiver. I put the adapter **M**onitor, **F**ake DNS, TCP **T**unnel and **D**HCP server in one Windows service. Each part could be switched off. The [v0.4 executable](https://github.com/somejwm/mftd/releases/tag/v0.4) was 935,424 bytes.
 
-The entire program is less than 1 megabyte in size and includes built in service installation and unloading as well as a run directly mode (using -v). Logging is configurable and can be entirely shut off. Memory footprint is roughly 2 megabytes.
+This is a piece of my coding history. The Windows 11 edition lets you try the relay today with a made-up reading and no field equipment.
 
+## Try it on Windows 11 x64
 
-Release
--------
+Download the [portable ZIP](https://github.com/somejwm/mftd/releases/download/v0.5.0-rc.1/mftd-0.5.0-rc.1-windows-x64.zip) and [SHA-256 checksum](https://github.com/somejwm/mftd/releases/download/v0.5.0-rc.1/mftd-0.5.0-rc.1-windows-x64.zip.sha256). The preview is unsigned. Extract the ZIP and open PowerShell in the folder that contains `bin` and `etc`.
 
-*new*
+```powershell
+.\bin\mftd.exe --check
+.\bin\mftd.exe -v
+```
 
-   v0.4 release is now available. The binary is located at https://github.com/jwymanm/mftd/releases/download/v0.4/mftd.exe Put this in a folder called bin under the install tree and create tmp and log directories along side the bin folder. The ini should stay in etc/
-   Installer is coming soon
+Open [local status](http://127.0.0.1:6789/) or [the JSON snapshot](http://127.0.0.1:6789/status.json). Press **Ctrl+C** to stop. The supplied configuration monitors loopback and serves that page locally. It leaves the relay, DNS, DHCP and logging off. No installation or administrator access is needed.
 
-Use
----
+### Follow a sample reading
 
-  run without installing service
+From the extracted folder, run the [loopback test](https://github.com/somejwm/mftd/blob/master/tests/loopback.ps1) in PowerShell.
 
-    mftd -v
+```powershell
+.\examples\loopback.ps1
+```
 
+The script starts its own copy of MFTD with temporary settings. It repeats `sample-001,42.5` over a local TCP connection, checks all 139,264 bytes, then waits for the receiver’s `OK`. It also checks a local DNS answer and the status counters. The test finishes in about seven seconds.
 
-  install service
+## What changed since 2015?
 
-    mftd -i
+| Component | Windows 11 preview |
+| --- | --- |
+| Adapter | Observes an existing IPv4 address and an optional cached neighbor. Windows owns the adapter settings. |
+| TCP tunnel | Forwards one client at a time to a fixed destination. Supports replies after the client finishes sending. |
+| Fixed DNS | Answers IPv4 address questions on the selected local address. |
+| DHCP | Offers a single private pool with persistent leases. Experimental. Only tested with synthetic packets. |
+| HTTP | Serves a read-only local status page and JSON counters. |
 
+Start with the new INI. [Configuration, migration and service setup](docs/CONFIGURATION.md) explain which old settings changed. The [2015 source and Makefile](https://github.com/somejwm/mftd/tree/master/legacy) remain available together with the [four original releases](CHANGELOG.md).
 
-  uninstall service
+## Build from source
 
-    mftd -u
+Use Visual Studio 2022 or newer with **Desktop development with C++**, the Windows SDK and CMake 3.24 or newer. Run these commands from the repository root.
 
+```powershell
+cmake -S . -B build -A x64
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+cpack --config build/CPackConfig.cmake -C Release -B build/package
+```
 
-Configuration
--------------
+Use `build\Release\mftd.exe -v --config etc\mftd.ini.default` to try the build. The [contributor guide](https://github.com/somejwm/mftd/blob/master/CONTRIBUTING.md) covers LLVM-MinGW, module switches and the package check.
 
-Many configuration options are included in the default configuration file *mftd.ini*. For more dhcp options please read OpenDHCP's pdf.
-
-
-Directory Layout
-----------------
-
-###bin/
-
-  *mftd.exe* 
-
-  main executable
-  
-
-###etc/
-
-  *mftd.ini*
-
-  mftd will check for its configuration file in the same directory it is run from and then in ../etc
-
-
-###log/ 
-
-  logging is done in a directory called log either in ./ or ../log depending on if ini is in the same directory as the exe or not
-
-
-###tmp/
-
-  *mftd.state*
-
-  dhcp lease state information (will be put in with bin + ini if all in same directory)
-
-  *mftd.htm*
-
-  http data for refreshing lease page (will be put in with bin + ini if all in same directory)
-
-  *build/*
-
-  the make process stores built object code in tmp/build
-
-
-Build
------
-
-To build you will need GNU make, mingw-w64 (i686 or x64 for 32/64 bit) depending on what you comment/uncomment in the Makefile, and possibly cygwin for build tools. I believe it builds with regular mingw as well just follow the instructions in the Makefile. Once built it will work with or without cygwin.
+[Roadmap](docs/project/ROADMAP.md) · [Known limits](docs/project/TODO.md) · [Changelog](CHANGELOG.md) · [Windows tests](https://github.com/somejwm/mftd/actions/workflows/windows.yml) · [Original notices](LICENSE) · [Unlicense](UNLICENSE)

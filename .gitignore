@@ -4,3 +4,8 @@ tmp/*.htm
 tmp/*.state
 tmp/build/*
 etc/mftd.ini
+/build*/
+/.vs/
+/out/
+/CMakeUserPresets.json
+*.leases

@@ -1,0 +1,41 @@
+name: Report a problem
+description: Reproduce a Windows, build or network problem with sample data.
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: This report is public. Leave out real readings, network details, credentials and sensitive security reports.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected component
+      options:
+        - Build or ZIP
+        - Console or service
+        - Adapter monitor
+        - TCP relay
+        - Fixed DNS
+        - DHCP
+        - Status page
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Windows build, architecture and MFTD version
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps with sample settings
+      description: Start from the packaged configuration. Include only the changes needed to reproduce the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed results
+    validations:
+      required: true

@@ -1,0 +1,44 @@
+name: Windows
+on:
+  push:
+    branches: [master, windows-11]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build C++20 with MSVC
+        run: |
+          cmake -S . -B build -A x64
+          cmake --build build --config Release --parallel
+      - name: Check configuration, protocols and loopback traffic
+        run: ctest --test-dir build -C Release --output-on-failure
+      - name: Check a monitor-only build
+        run: |
+          cmake -S . -B minimal -A x64 -DMFTD_HTTP=OFF -DMFTD_TUNNEL=OFF -DMFTD_DHCP=OFF -DMFTD_FDNS=OFF
+          cmake --build minimal --config Release --parallel
+          if ($LASTEXITCODE) { exit 1 }
+          Set-Content minimal/monitor.ini "[Services]`nMonitor=1"
+          ./minimal/Release/mftd.exe -v --config minimal/monitor.ini --run-for 1
+      - name: Package and exercise the extracted ZIP
+        run: |
+          cpack --config build/CPackConfig.cmake -C Release -B artifacts
+          if ($LASTEXITCODE) { exit 1 }
+          ./tests/package.ps1 -Directory artifacts
+      - name: Check service registration on the disposable Windows runner
+        if: github.event_name == 'push' && github.repository == 'somejwm/mftd'
+        run: ./tests/service.ps1 -Package (Get-ChildItem 'artifacts/unpacked' -Directory).FullName
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mftd-windows-x64
+          path: |
+            artifacts/*.zip
+            artifacts/*.sha256
+          if-no-files-found: error

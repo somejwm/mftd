@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Windows downloads and historic releases
+    url: https://github.com/somejwm/mftd/releases
+    about: Compare the current preview with the original releases.
