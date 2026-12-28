@@ -3,12 +3,12 @@
 
   <head>
     <meta charset='utf-8' />
-    <meta http-equiv="X-UA-Compatible" content="chrome=1" />
-    <meta name="description" content="Mftd : Monitor adapter, Fake DNS, Tunnel, and DHCP combined into one Windows Service" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Joseph Wyman Moore’s C++ field relay, the original Windows service and a Windows 11 preview." />
 
     <link rel="stylesheet" type="text/css" media="screen" href="stylesheets/stylesheet.css">
 
-    <title>Mftd</title>
+    <title>MFTD · A Windows field relay</title>
   </head>
 
   <body>
@@ -16,21 +16,20 @@
     <!-- HEADER -->
     <div id="header_wrap" class="outer">
         <header class="inner">
-          <a id="forkme_banner" href="https://github.com/jwymanm/mftd">View on GitHub</a>
+          <a id="forkme_banner" href="https://github.com/somejwm/mftd">View on GitHub</a>
 
-          <h1 id="project_title">Mftd</h1>
-          <h2 id="project_tagline">Monitor adapter, Fake DNS, Tunnel, and DHCP combined into one Windows Service</h2>
-
-            <section id="downloads">
-              <a class="zip_download_link" href="https://github.com/jwymanm/mftd/zipball/master">Download this project as a .zip file</a>
-              <a class="tar_download_link" href="https://github.com/jwymanm/mftd/tarball/master">Download this project as a tar.gz file</a>
-            </section>
+          <h1 id="project_title">MFTD</h1>
+          <h2 id="project_tagline">A C++ field relay for Windows · Indianapolis, 2014</h2>
         </header>
     </div>
 
     <!-- MAIN CONTENT -->
     <div id="main_content_wrap" class="outer">
       <section id="main_content" class="inner">
+        <p>I wrote MFTD to relay signal leakage readings from a tablet to a cable crew in the field. The Windows 11 edition lets you follow a sample reading from sender to receiver on one machine.</p>
+        <p><strong><a href="https://github.com/somejwm/mftd/releases/tag/v0.5.0-rc.1">Windows 11 preview and checksum</a></strong> · <a href="https://github.com/somejwm/mftd#try-it-on-windows-11-x64">Try the relay</a> · <a href="https://github.com/somejwm/mftd/blob/master/docs/project/DEVLOG.md">Field notes</a></p>
+        <h2>Original project page · v0.2</h2>
+        <p><em>The notes below describe the early release. Historic configurations can change network settings. Use the new package defaults for the Windows 11 preview.</em></p>
         <p>This program was written to provide a quick tunnel that sends all traffic to a certain port to another host. It includes a fake dns provider so that if hostnames are used then all requests to that hostname:port will be received by this program and tunneled properly. DHCP works if enabled in the source.</p>
 
 <p>It is useful so you do not have to use Windows ICS and deal with its unreliable nature along side VPN traffic.</p>
@@ -38,9 +37,7 @@
 <h2>
 <a name="release" class="anchor" href="#release"><span class="octicon octicon-link"></span></a>Release</h2>
 
-<p><em>New</em></p>
-
-<p>v0.2 release is now available. The binary is located at <a href="https://github.com/jwymanm/mftd/releases/download/v0.2/mftd.exe">https://github.com/jwymanm/mftd/releases/download/v0.2/mftd.exe</a> Put this in a folder called bin under the source tree and create tmp and log directories along side it. The ini should stay in etc/</p>
+<p>The <a href="https://github.com/somejwm/mftd/releases/tag/v0.2">v0.2 executable</a> went in a folder called bin under the source tree, with tmp and log directories alongside it. The ini stayed in etc/.</p>
 
 <h2>
 <a name="use" class="anchor" href="#use"><span class="octicon octicon-link"></span></a>Use</h2>
@@ -112,8 +109,8 @@
     <!-- FOOTER  -->
     <div id="footer_wrap" class="outer">
       <footer class="inner">
-        <p class="copyright">Mftd maintained by <a href="https://github.com/jwymanm">jwymanm</a></p>
-        <p>Published with <a href="http://pages.github.com">GitHub Pages</a></p>
+        <p class="copyright">MFTD by <a href="https://github.com/somejwm">Joseph Wyman Moore</a></p>
+        <p>Published with <a href="https://pages.github.com">GitHub Pages</a></p>
       </footer>
     </div>
 
